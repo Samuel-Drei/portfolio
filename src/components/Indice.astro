@@ -1,0 +1,59 @@
+---
+import { PROJETOS } from '../data/projects';
+---
+<section id="projetos" class="ind" aria-labelledby="ind-t" data-indice>
+  <div class="ind__in">
+    <div class="ind__cab">
+      <h2 id="ind-t" data-blur>Tudo que está aqui dentro.</h2>
+      <a class="ind__todos" href="/projetos">Ver com vídeo <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="ind__l">
+      {PROJETOS.map((p) => (
+        <li>
+          <a href={p.url ?? `/projetos#${p.slug}`} data-slug={p.slug} data-video={p.semVideo ? undefined : ''} {...(p.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <img src={`/fita/${p.slug}.webp`} alt="" width="960" height="456" loading="lazy" />
+            <span class="ind__n">{p.name}</span>
+            <span class="ind__s">{p.note}</span>
+            <span class="ind__d">{p.dentro ?? (p.result ? `${p.result.n} viram no Google` : '')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="ind__previa" data-previa aria-hidden="true"><img alt="" /><video muted loop playsinline preload="none"></video></div>
+</section>
+
+<style>
+  .ind { position: relative; background: #111214; font-family: 'Inter Tight', sans-serif; padding: clamp(4rem, 8vw, 7rem) var(--pad) clamp(5rem, 10vw, 9rem); }
+  .ind__in { max-width: var(--max); margin-inline: auto; }
+  .ind__cab { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  h2 { font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(2.4rem, 5.6vw, 5.4rem); letter-spacing: -.045em; line-height: .98; }
+  .ind__todos { text-decoration: none; padding: .7rem 0; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+  .ind__todos span { display: inline-block; transition: transform .35s var(--ease); }
+  .ind__todos:hover span { transform: translateX(.35rem); }
+  .ind__l { border-top: 1px solid rgba(255, 255, 255, .13); }
+  .ind__l li { border-bottom: 1px solid rgba(255, 255, 255, .13); }
+  .ind__l a { display: grid; grid-template-columns: 1.25fr 1fr .8fr; align-items: baseline; gap: 1.5rem; padding: .62rem 0; text-decoration: none; transition: opacity .3s, padding .45s var(--ease); }
+  .ind__l img { display: none; }
+  .ind__n { font-weight: 500; font-size: clamp(1.6rem, 2.9vw, 2.9rem); letter-spacing: -.04em; line-height: 1.12; transition: color .25s; }
+  .ind__s { color: #b4b8c0; }
+  .ind__d { color: #8d929b; text-align: right; }
+  @media (hover: hover) {
+    .ind__l:hover a:not(:hover) { opacity: .32; }
+    .ind__l a:hover { padding-left: 1.2rem; }
+    .ind__l a:hover .ind__n { color: var(--accent); }
+  }
+  .ind__previa { position: fixed; left: 0; top: 0; z-index: 50; width: clamp(18rem, 27vw, 27rem); aspect-ratio: 960 / 456; border-radius: 10px; overflow: hidden; pointer-events: none; clip-path: circle(0 at 50% 50%); transition: clip-path .55s var(--ease); background: #1b1c1f; }
+  .ind__previa.is-on { clip-path: circle(75% at 50% 50%); }
+  .ind__previa img, .ind__previa video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ind__previa video { opacity: 0; transition: opacity .3s; }
+  .ind__previa video.is-on { opacity: 1; }
+  @media (max-width: 767px), (hover: none) {
+    .ind__previa { display: none; }
+    .ind__l a { grid-template-columns: 7.2rem 1fr; gap: .1rem 1rem; padding: .85rem 0; }
+    .ind__l img { display: block; grid-row: 1 / span 2; border-radius: 6px; width: 100%; height: auto; }
+    .ind__n { font-size: 1.3rem; align-self: end; }
+    .ind__s { font-size: .9rem; line-height: 1.3; }
+    .ind__d { display: none; }
+  }
+</style>

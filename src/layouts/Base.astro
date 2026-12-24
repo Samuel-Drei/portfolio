@@ -7,8 +7,6 @@ const { title, description, crumb } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : undefined;
 
-// FAQPage removido: o Google não mostra mais resultado destacado de FAQ para este tipo de site.
-// O FAQ continua na página como texto, que é o que ajuda o visitante e a busca.
 const home = Astro.site ? new URL('/', Astro.site).href : '/';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -26,22 +24,14 @@ const jsonLd = {
       '@id': `${home}#samuel`,
       url: home,
       image: ogImage,
-      description: 'Desenvolvedor que cria sites e cuida do Google Meu Negócio de empresas. Mais de 25 sites em produção.',
+      description: 'Desenvolvedor full-stack e estudante de Engenharia de Software na UTFPR. Constrói sites, sistemas e agentes de IA em uso por empresas.',
       name: 'Samuel Andrei Tramontin Teixeira',
-      jobTitle: 'Desenvolvedor de sites e especialista em Google Meu Negócio',
+      jobTitle: 'Desenvolvedor full-stack',
       telephone: PHONE_TEL,
       sameAs: [LINKEDIN, GITHUB],
-      knowsAbout: ['Criação de sites', 'SEO local', 'Google Meu Negócio'],
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${home}#service`,
-      url: home,
-      image: ogImage,
-      name: 'Samuel Andrei · Sites e Google Meu Negócio',
-      founder: { '@id': `${home}#samuel` },
-      telephone: PHONE_TEL,
-      serviceType: ['Criação de sites', 'SEO local', 'Otimização de Google Meu Negócio', 'Página para link do Instagram'],
+      worksFor: { '@type': 'Organization', name: 'iBrand Marketing' },
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidade Tecnológica Federal do Paraná (UTFPR)' },
+      knowsAbout: ['Desenvolvimento web', 'Three.js e WebGL', 'React', 'React Native', 'Python', 'PostgreSQL', 'RAG', 'Agentes de IA', 'MCP', 'SEO técnico'],
     },
     ...(crumb && canonical
       ? [{
@@ -64,7 +54,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="tmz4JjI88o5joiDNlcMffjLSwzdzwf6xaC4qGiu_CK8" />
     <meta name="author" content="Samuel Andrei Tramontin Teixeira" />
-    <meta name="theme-color" content="#0b0b0a" />
+    <meta name="theme-color" content="#111214" />
     {canonical && <link rel="canonical" href={canonical} />}
 
     <meta property="og:type" content="website" />
@@ -80,12 +70,11 @@ const jsonLd = {
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <!-- TODO: criar public/og.jpg (1200x630) e adicionar og:image + twitter:image (trocar card para summary_large_image) -->
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/syne-700-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/chillax-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>

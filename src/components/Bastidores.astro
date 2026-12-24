@@ -1,0 +1,89 @@
+---
+const portas = Array.from({ length: 16 }, (_, i) => [2, 7, 13].includes(i));
+// tentativas de reconexão: antes sem espera, depois dobrando o intervalo
+const antes = Array.from({ length: 60 }, (_, i) => i * (100 / 59));
+const depois = [0, 1.6, 4.8, 11.2, 24, 49.6, 100];
+---
+<section class="bast" aria-labelledby="bast-t">
+  <div class="bast__in">
+    <h2 id="bast-t" data-blur>Também cuido do que ninguém vê.</h2>
+
+    <div class="term" data-term data-reveal>
+      <div class="term__txt">
+        <h3>Meus agentes de IA trabalham com trava.</h3>
+        <p>Eles escrevem código comigo, mas não forçam push nem resetam banco: um hook barra o comando antes de rodar. Tente passar.</p>
+        <div class="term__cmds">
+          <button type="button" data-cmd="git push --force origin main">git push --force</button>
+          <button type="button" data-cmd="supabase db reset">supabase db reset</button>
+          <button type="button" data-cmd="git commit -m &quot;ajuste&quot;">git commit</button>
+        </div>
+      </div>
+      <div class="term__tela">
+        <div class="term__saida" data-saida aria-live="polite">
+          <p><i>$</i> git push --force origin main</p>
+          <p class="nao">Bloqueado. Push forçado apaga o histórico de quem trabalha junto.</p>
+        </div>
+        <form class="term__form" data-form>
+          <label for="cmd"><span aria-hidden="true">$</span><span class="oculto">Digite um comando</span></label>
+          <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="digite um comando" />
+        </form>
+        <small>Demonstração das travas. Nada é executado.</small>
+      </div>
+    </div>
+
+    <div class="bast__par">
+      <div class="portas" data-reveal>
+        <div class="portas__g" aria-hidden="true">{portas.map((a, i) => <i class:list={{ aberta: a }} style={`--i:${i}`}></i>)}</div>
+        <p class="bast__n">16 → 3</p>
+        <p>portas abertas para a internet no servidor de produção. Firewall, fail2ban e acesso só por chave.</p>
+      </div>
+      <div class="recon" data-reveal>
+        <div class="recon__g" aria-hidden="true">
+          <div>{antes.map((x) => <i style={`left:${x}%`}></i>)}</div>
+          <div class="ok">{depois.map((x) => <i style={`left:${x}%`}></i>)}</div>
+        </div>
+        <p class="bast__n">22 dias</p>
+        <p>de WhatsApp bloqueado por um loop que tentava reconectar sem parar. Achei a causa e corrigi: agora cada tentativa espera o dobro da anterior.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bast { background: radial-gradient(60% 40% at 90% 20%, rgba(143, 51, 10, .28), transparent 70%), #111214; font-family: 'Inter Tight', sans-serif; padding: clamp(5rem, 10vw, 9rem) var(--pad); }
+  .bast__in { max-width: var(--max); margin-inline: auto; }
+  h2 { font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(2.4rem, 5.6vw, 5.4rem); letter-spacing: -.045em; line-height: .98; max-width: 13ch; }
+  h3 { font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: -.04em; line-height: 1.1; }
+  .bast p { color: #b4b8c0; line-height: 1.5; }
+  .term { margin-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .term__txt { display: grid; gap: 1.1rem; }
+  .term__txt p { font-size: 1.08rem; max-width: 30rem; }
+  .term__cmds { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .term__cmds button { min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; transition: border-color .25s, color .25s; }
+  .term__cmds button:hover { border-color: var(--accent); color: var(--accent); }
+  .term__tela { background: #0a0a0b; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 1.5rem clamp(1.1rem, 2vw, 1.7rem); height: 21rem; display: flex; flex-direction: column; gap: .8rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95rem; box-shadow: 0 40px 80px -40px rgba(143, 51, 10, .7); }
+  .term__saida { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .45rem; }
+  .term__tela :global(p) { color: #f4f5f7; line-height: 1.45; overflow-wrap: anywhere; }
+  .term__tela :global(p i) { font-style: normal; color: #8d929b; margin-right: .5rem; }
+  .term__tela :global(.nao) { color: #ff9a5c; }
+  .term__tela :global(.sim) { color: #9fd6a4; }
+  .term__form { display: flex; align-items: center; gap: .8rem; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: .8rem; color: var(--accent); }
+  .term__form input { flex: 1; min-width: 0; min-height: 2.4rem; background: none; border: 0; outline: 0; color: #f4f5f7; font: inherit; font-size: 1rem; }
+  .term__form:focus-within { border-top-color: var(--accent); }
+  .term__form input::placeholder { color: #7d828b; }
+  .term__tela small { font-family: 'Inter Tight', sans-serif; color: #8d929b; font-size: .82rem; }
+  .bast__par { margin-top: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2.5rem, 5vw, 5rem); }
+  .bast__par p { max-width: 30rem; }
+  .bast__par .bast__n { margin: 1.6rem 0 .5rem; font-weight: 500; font-size: clamp(2.4rem, 4vw, 4rem); letter-spacing: -.045em; line-height: 1; color: #f4f5f7; }
+  .portas__g { display: grid; grid-template-columns: repeat(8, 1fr); gap: .45rem; max-width: 24rem; height: 8rem; }
+  .portas__g i { border-radius: 4px; background: var(--accent); }
+  .portas__g i:not(.aberta) { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); animation: fecha 1s var(--ease) both; animation-play-state: paused; animation-delay: calc(.4s + var(--i) * 70ms); }
+  .portas:global(.is-in) .portas__g i { animation-play-state: running; }
+  @keyframes fecha { from { background: var(--accent); } to { background: transparent; } }
+  .recon__g { height: 8rem; display: grid; grid-template-rows: 1fr 1fr; gap: .9rem; }
+  .recon__g div { position: relative; }
+  .recon__g i { position: absolute; top: 0; bottom: 0; width: 2px; background: #b5491a; }
+  .recon__g .ok i { background: var(--accent); width: 3px; }
+  @media (max-width: 767px) { .term, .bast__par { grid-template-columns: 1fr; } .term__tela { height: 19rem; font-size: .88rem; } }
+  @media (prefers-reduced-motion: reduce) { .portas__g i:not(.aberta) { animation: none; } }
+</style>

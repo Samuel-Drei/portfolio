@@ -1,0 +1,24 @@
+---
+// Raio-X: por fora a tela do projeto; na lente, a planta. Botão abre a planta inteira.
+import Planta from './Planta.astro';
+import type { Case } from '../data/cases';
+import type { Projeto } from '../data/projects';
+interface Props { c: Case; p: Projeto }
+const { c, p } = Astro.props;
+---
+<div class="raio" data-raio>
+  <div class="raio__fora">
+    {p.semVideo
+      ? <img src={`/videos/${p.slug}.jpg`} alt={`Tela do projeto ${p.name}`} loading="lazy" width="960" height="456" />
+      : <video muted loop playsinline preload="none" poster={`/videos/${p.slug}.jpg`} data-src={`/videos/${p.slug}.mp4`} aria-label={`Tela do projeto ${p.name}`}></video>}
+  </div>
+  <div class="raio__dentro"><Planta nos={c.nos} fios={c.fios} id={c.slug} /></div>
+  <span class="raio__aro" aria-hidden="true"></span>
+</div>
+
+<style>
+  .raio { --x: 50%; --y: 50%; --r: 0px; position: relative; aspect-ratio: 960 / 456; border-radius: 10px; overflow: hidden; background: #1b1c1f; cursor: crosshair; }
+  .raio__fora, .raio__fora video, .raio__fora img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .raio__dentro { position: absolute; inset: 0; clip-path: circle(var(--r) at var(--x) var(--y)); will-change: clip-path; }
+  .raio__aro { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; box-shadow: inset 0 0 0 1.5px #e2b04e, 0 12px 40px rgba(0, 0, 0, .45); pointer-events: none; }
+</style>

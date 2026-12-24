@@ -10,25 +10,19 @@ export const INSTAGRAM = '';
 
 export const wa = (msg: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-// Mensagens pré-preenchidas (uma por seção, para saber de onde veio o contato)
+// Mensagens pré-preenchidas (para saber de onde veio o contato)
 export const MSG = {
-  hero: 'Olá Samuel! Vi seu site e quero um orçamento. Meu negócio é: ___ . Minha cidade é: ___ .',
-  gmn: 'Olá Samuel! Vi os resultados no Google e quero algo parecido para o meu negócio. Meu negócio é: ___ .',
-  sites: 'Olá Samuel! Vi os sites que você fez e quero um para o meu negócio. Meu negócio é: ___ .',
-  final: 'Olá Samuel! Quero receber uma proposta de site e Google para o meu negócio. Meu negócio é: ___ . Minha cidade é: ___ .',
-  bar: 'Olá Samuel! Vi seu site e quero um orçamento. Meu negócio é: ___ .',
+  topo: 'Olá Samuel! Vi seu portfólio e quero conversar.',
+  final: 'Olá Samuel! Vi seu portfólio e quero conversar sobre um projeto. Sou da empresa ___ .',
+  google: 'Olá Samuel! Vi os resultados no Google e quero conversar.',
 };
-
-export const NAV = [
-  { href: '#google-meu-negocio', label: 'Google' },
-  { href: '#sites', label: 'Sites' },
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#faq', label: 'Dúvidas' },
-];
+export const CURRICULO = '/assets/curriculo-samuel-andrei.pdf';
 
 export const MENU = [
-  { href: '#projetos', label: 'Projetos' },
+  { href: '/#por-dentro', label: 'Por dentro' },
+  { href: '/#medicao', label: 'Como eu meço' },
   { href: '/projetos', label: 'Todos os projetos' },
-  { href: '#google-meu-negocio', label: 'Resultados no Google' },
-  { href: '#contato', label: 'Contato' },
+  { href: '/#percurso', label: 'Percurso' },
+  { href: '/resultados-google', label: 'Resultados no Google' },
+  { href: '/#contato', label: 'Contato' },
 ];

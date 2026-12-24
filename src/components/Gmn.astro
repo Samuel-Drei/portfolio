@@ -7,10 +7,10 @@ const TOP = ['Hotel Tezla', 'Chaveiro Estrela', 'Tron Locações'];
 const top = GMN.filter((g) => TOP.includes(g.name));
 const rest = GMN.filter((g) => !TOP.includes(g.name));
 ---
-<section id="google-meu-negocio" class="sec sec--light gsec">
+<section id="google-meu-negocio" class="sec sec--light gsec" data-light-sec>
   <header class="sec__head">
     <p class="gtag" data-reveal><GoogleG size={22} /> Resultados no Google</p>
-    <h2 data-blur>Como essas empresas aparecem no Google</h2>
+    <h1 data-blur>Como essas empresas aparecem no Google</h1>
     <p class="sec__intro" data-reveal>
       Números reais do painel do Google de cada cliente: quantas pessoas viram a empresa
       e o que digitaram para encontrá-la.
@@ -23,7 +23,7 @@ const rest = GMN.filter((g) => !TOP.includes(g.name));
         <div class="gcard__top">
           <GoogleG size={28} />
           <div class="gcard__id">
-            <h3>{g.name}</h3>
+            <h2>{g.name}</h2>
             <p>{g.segment}</p>
             {g.rating && <p class="grate"><span aria-hidden="true">★</span> <b>{g.rating.n}</b> · {g.rating.count} avaliações</p>}
           </div>
@@ -76,7 +76,7 @@ const rest = GMN.filter((g) => !TOP.includes(g.name));
     ))}
   </ul>
 
-  <h3 class="gmore" data-reveal>Outros perfis</h3>
+  <h2 class="gmore" data-reveal>Outros perfis</h2>
   <ul class="gmini">
     {rest.map((g) => (
       <li class="gmini__card" data-reveal>
@@ -86,7 +86,7 @@ const rest = GMN.filter((g) => !TOP.includes(g.name));
         </div>
         <span class="gmini__n">{g.stats[0].n}</span>
         <span class="gmini__lbl">{g.stats[0].label}</span>
-        <h4>{g.name}</h4>
+        <h3>{g.name}</h3>
         <p>{g.segment}</p>
         {g.rating && <p class="grate"><span aria-hidden="true">★</span> <b>{g.rating.n}</b> · {g.rating.count} avaliações</p>}
       </li>
@@ -94,7 +94,7 @@ const rest = GMN.filter((g) => !TOP.includes(g.name));
   </ul>
 
   <div class="gtrust" data-reveal>
-    <h3>Como ler estes números</h3>
+    <h2>Como ler estes números</h2>
     <ul>
       <li>Os dados vêm do painel “Desempenho” do Perfil da Empresa no Google de cada cliente, publicados com autorização deles.</li>
       <li>O período aparece em cada cartão, porque os perfis foram medidos em momentos diferentes.</li>

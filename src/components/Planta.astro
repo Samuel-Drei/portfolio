@@ -1,0 +1,49 @@
+---
+// Planta: o projeto por dentro, desenhado a partir de src/data/cases.ts
+import type { No, Fio } from '../data/cases';
+interface Props { nos: No[]; fios: Fio[]; id: string }
+const { nos, fios, id } = Astro.props;
+const W = 220, H = 88;
+const por = Object.fromEntries(nos.map((n) => [n.id, n]));
+const cam = (f: Fio) => {
+  const a = por[f.de], b = por[f.para];
+  const ac = { x: a.x + W / 2, y: a.y + H / 2 }, bc = { x: b.x + W / 2, y: b.y + H / 2 };
+  if (a.x === b.x) { const d = b.y > a.y; return `M${ac.x} ${d ? a.y + H : a.y}V${d ? b.y : b.y + H}`; }
+  const dir = b.x > a.x;
+  const x1 = dir ? a.x + W : a.x, x2 = dir ? b.x : b.x + W, mx = (x1 + x2) / 2;
+  if (Math.abs(ac.y - bc.y) < 4) return `M${x1} ${ac.y}H${x2}`;
+  const r = 12, sy = bc.y > ac.y ? 1 : -1, sx = dir ? 1 : -1;
+  return `M${x1} ${ac.y}H${mx - r * sx}Q${mx} ${ac.y} ${mx} ${ac.y + r * sy}V${bc.y - r * sy}Q${mx} ${bc.y} ${mx + r * sx} ${bc.y}H${x2}`;
+};
+---
+<svg class="planta" viewBox="0 0 960 456" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id={`g-${id}`} width="40" height="40" patternUnits="userSpaceOnUse" y="8"><path d="M40 0H0V40" fill="none" stroke="#d29d33" stroke-opacity=".09" /></pattern>
+  </defs>
+  <rect width="960" height="456" fill="#0e0e10" />
+  <rect width="960" height="456" fill={`url(#g-${id})`} />
+  {fios.map((f) => (<path class="fio" d={cam(f)} />))}
+  {fios.map((f, i) => (<path class:list={['pulso', { volta: f.volta }]} style={`--d:${i * -0.7}s`} pathLength="100" d={cam(f)} />))}
+  {nos.map((n) => (
+    <g class:list={['no', { forte: n.forte }]} transform={`translate(${n.x} ${n.y})`}>
+      <rect width={W} height={H} rx="10" />
+      <text x="20" y="39">{n.t}</text>
+      <text x="20" y="64" class="s">{n.s}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .planta { display: block; width: 100%; height: 100%; font-family: 'Inter Tight', sans-serif; }
+  .fio { fill: none; stroke: #d29d33; stroke-opacity: .4; stroke-width: 1.5; }
+  .pulso { fill: none; stroke: #ffd98a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 7; animation: corre 2.8s linear infinite var(--d); }
+  .pulso.volta { animation-direction: alternate; animation-timing-function: ease-in-out; }
+  @keyframes corre { to { stroke-dashoffset: -100; } }
+  .no rect { fill: #17171a; stroke: #d29d33; stroke-opacity: .65; stroke-width: 1.4; }
+  .no text { fill: #f4f5f7; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .no text.s { fill: #a9adb5; font-size: 15.5px; font-weight: 400; letter-spacing: 0; }
+  .no.forte rect { fill: #d29d33; stroke: #d29d33; }
+  .no.forte text { fill: #111214; }
+  .no.forte text.s { fill: #3b2a08; }
+  @media (prefers-reduced-motion: reduce) { .pulso { animation: none; opacity: 0; } }
+</style>

@@ -6,7 +6,7 @@ import { MENU, wa, MSG, PHONE_LABEL, PHONE_TEL, EMAIL } from '../data/site';
 <header class="nav" id="nav">
   <a class="nav__brand" href="/">Samuel Andrei<span>.</span></a>
   <div class="nav__right">
-    <a class="nav__talk" href={wa(MSG.bar)} target="_blank" rel="noopener noreferrer">Fale comigo</a>
+    <a class="nav__talk" href={wa(MSG.topo)} target="_blank" rel="noopener noreferrer">Fale comigo</a>
     <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">
       <span id="menuLabel">Menu</span>
       <span class="nav__bars" aria-hidden="true"><i></i><i></i></span>
@@ -17,9 +17,7 @@ import { MENU, wa, MSG, PHONE_LABEL, PHONE_TEL, EMAIL } from '../data/site';
 <div class="menu-overlay" id="menuOverlay"></div>
 <div class="menu-panel" id="menuPanel" aria-hidden="true" role="dialog" aria-label="Menu">
   <nav aria-label="Menu">
-    {MENU.map((l, i) => (
-      <a href={l.href.startsWith('#') ? `/${l.href}` : l.href}><small>{String(i + 1).padStart(2, '0')}</small>{l.label}</a>
-    ))}
+    {MENU.map((l) => (<a href={l.href}>{l.label}</a>))}
   </nav>
   <div class="menu-panel__foot">
     <a href={`tel:${PHONE_TEL}`}>{PHONE_LABEL}</a>

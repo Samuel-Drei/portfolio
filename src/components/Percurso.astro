@@ -1,0 +1,46 @@
+---
+import { CURRICULO } from '../data/site';
+const PASSOS = [
+  { q: 'dez/2025', t: 'Suporte técnico', s: 'Atendia quem usava o Realiza Empregos. Achava e reportava os bugs.' },
+  { q: 'mar/2026', t: 'Web designer', s: 'Mais de 15 sites para clientes de setores diferentes, com SEO técnico.' },
+  { q: 'jul/2026', t: 'Desenvolvedor full-stack', s: 'Dois apps em React Native com cerca de 2 mil usuários por mês, API própria e pagamentos. É onde estou hoje.' },
+];
+---
+<section id="percurso" class="perc sec--light" data-light-sec aria-labelledby="perc-t">
+  <div class="perc__in">
+    <h2 id="perc-t" data-blur>Do suporte ao código em sete meses.</h2>
+    <p class="perc__onde" data-reveal>Na iBrand Marketing, do Grupo GT, em Primavera do Leste, Mato Grosso.</p>
+    <ol class="perc__l">
+      {PASSOS.map((p) => (<li data-reveal><span>{p.q}</span><h3>{p.t}</h3><p>{p.s}</p></li>))}
+    </ol>
+    <div class="perc__pe" data-reveal>
+      <p>Bacharelado em Engenharia de Software na <b>UTFPR</b>, 1º ano. <b>CS50x</b>, de Harvard, concluído. Inglês <b>B2–C1</b>.</p>
+      <a class="btn perc__cv" href={CURRICULO} download>Baixar currículo</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .perc { background: #f4f1ec; color: #111214; font-family: 'Inter Tight', sans-serif; padding: clamp(5rem, 10vw, 9rem) var(--pad); }
+  .perc__in { max-width: var(--max); margin-inline: auto; }
+  h2 { font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(2.4rem, 5.6vw, 5.4rem); letter-spacing: -.045em; line-height: .98; max-width: 14ch; }
+  .perc__onde { margin-top: 1.4rem; color: #4c5058; font-size: 1.1rem; }
+  .perc__l { margin-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 0; }
+  .perc__l li { position: relative; padding: 1.8rem 2rem 0 0; border-top: 2px solid #111214; }
+  .perc__l li::before { content: ''; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: #111214; }
+  .perc__l li:last-child { border-image: linear-gradient(90deg, #111214, #c2571c 60%, rgba(194, 87, 28, 0)) 1; }
+  .perc__l li:last-child::before { background: #c2571c; }
+  .perc__l span { color: #8f330a; }
+  .perc__l h3 { font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.9rem); letter-spacing: -.04em; margin: .35rem 0 .7rem; }
+  .perc__l p { color: #4c5058; line-height: 1.5; max-width: 26rem; }
+  .perc__pe { margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+  .perc__pe p { font-size: 1.1rem; color: #4c5058; max-width: 40rem; }
+  .perc__pe b { color: #111214; font-weight: 600; }
+  .perc__cv { background: #111214; color: #f4f5f7; }
+  @media (max-width: 767px) {
+    .perc__l { grid-template-columns: 1fr; border-left: 2px solid #111214; }
+    .perc__l li { border: 0 !important; padding: 0 0 2.2rem 1.5rem; }
+    .perc__l li::before { left: -7px; top: .45rem; }
+    .perc__l li:last-child { padding-bottom: 0; }
+  }
+</style>

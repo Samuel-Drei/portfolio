@@ -1,43 +1,58 @@
 ---
-import { wa, MSG, EMAIL, PHONE_LABEL, PHONE_TEL, LINKEDIN, GITHUB, INSTAGRAM } from '../data/site';
+import { wa, MSG, EMAIL, PHONE_LABEL, PHONE_TEL, LINKEDIN, GITHUB, CURRICULO } from '../data/site';
 ---
 <section id="contato" class="final">
   <video class="final__video" muted loop playsinline preload="none" poster="/cta/cta.jpg" data-cta aria-hidden="true"><source src="/cta/cta.mp4" type="video/mp4" /></video>
   <div class="final__shade" aria-hidden="true"></div>
   <div class="final__inner">
-    <h2 data-blur>
-      <span class="final__l1">Quer um site</span>
-      <span class="final__l2">assim para o seu negócio?</span>
-    </h2>
-    <div data-reveal>
-      <a class="gbtn" href={wa(MSG.final)} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+    <div class="vazio" data-reveal>
+      <svg class="vazio__b" aria-hidden="true"><rect x="1" y="1" rx="14" /></svg>
+      <h2>
+        <span class="final__l1">O próximo quadro</span>
+        <span class="final__l2">ainda está vazio.</span>
+      </h2>
+      <p>Tem um sistema para construir ou uma equipe onde eu possa somar? Me conta.</p>
+      <div class="vazio__a">
+        <a class="btn btn--gold" href={wa(MSG.final)} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        <a class="btn btn--ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
-    <p class="final__mail" data-reveal>Ou por e-mail: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
 
     <footer class="footer" style="width:100%">
       <div class="footer__cols">
         <div>
           <h3>Contato</h3>
           <a href={`tel:${PHONE_TEL}`}>{PHONE_LABEL}</a>
-          <a href={`mailto:${EMAIL}`}>E-mail</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
         <div>
-          <h3>Redes</h3>
-          {INSTAGRAM && <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}
+          <h3>Perfis</h3>
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href={CURRICULO} download>Currículo (PDF)</a>
         </div>
         <div>
           <h3>Mais</h3>
-          <a href="/assets/curriculo-samuel-andrei.pdf" download>Currículo (PDF)</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#google-meu-negocio">Resultados no Google</a>
+          <a href="/projetos">Todos os projetos</a>
+          <a href="/resultados-google">Resultados no Google</a>
         </div>
       </div>
       <div class="footer__base">
         <span>© 2026 Samuel Andrei Tramontin Teixeira</span>
-        <a href="#inicio">Voltar ao topo ↑</a>
+        <a href="#main">Voltar ao topo ↑</a>
       </div>
     </footer>
   </div>
 </section>
+
+<style>
+  .vazio { position: relative; width: min(100%, 60rem); aspect-ratio: 960 / 456; display: grid; align-content: center; justify-items: center; gap: 1.4rem; padding: 2.5rem 1.5rem; }
+  .vazio__b { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .vazio__b rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: rgba(17, 18, 20, .35); stroke: #d29d33; stroke-width: 1.5; stroke-dasharray: 14 10; animation: anda 40s linear infinite; }
+  @keyframes anda { to { stroke-dashoffset: -960; } }
+  .vazio > :not(svg) { position: relative; }
+  .vazio p { color: #d5d7db; max-width: 30rem; font-size: 1.08rem; }
+  .vazio__a { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  @media (max-width: 767px) { .vazio { aspect-ratio: auto; padding-block: 4rem; } }
+  @media (prefers-reduced-motion: reduce) { .vazio__b rect { animation: none; } }
+</style>
