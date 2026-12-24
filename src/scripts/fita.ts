@@ -109,7 +109,7 @@ export function criarFita(canvas: HTMLCanvasElement, quadros: Quadro[], opt: { o
     canvas.style.width = canvas.style.height = '';
     camera.perspective({ aspect: larg / alt });
     const r = larg / alt;
-    base = larg < 768 ? { x: 0.15, y: 1.05, z: 11.5, e: 0.86 } : { x: Math.min(2.15, r * 1.12), y: 0.1, z: 8.6, e: 1 };
+    base = larg < 768 ? { x: 0.15, y: alt < 740 ? 1.75 : 1.3, z: 11.5, e: alt < 740 ? 0.8 : 0.86 } : { x: Math.min(2.15, r * 1.12), y: 0.1, z: 8.6, e: 1 };
   };
   medir();
 
@@ -166,11 +166,11 @@ export function criarFita(canvas: HTMLCanvasElement, quadros: Quadro[], opt: { o
     let tx = est.mx, ty = est.my;
     const passeio = !est.temMouse;
     if (passeio) {
-      const cx = larg < 768 ? 0.5 : 0.7 - 0.2 * u, cy = larg < 768 ? 0.34 + 0.12 * u : 0.46;
-      tx = larg * (cx + Math.sin(agora / 2300) * (larg < 768 ? 0.24 : 0.12)); ty = alt * (cy + Math.sin(agora / 1700) * 0.1);
+      const cx = larg < 768 ? 0.5 : 0.7 - 0.2 * u, cy = larg < 768 ? 0.21 + 0.25 * u : 0.46;
+      tx = larg * (cx + Math.sin(agora / 2300) * (larg < 768 ? 0.24 : 0.12)); ty = alt * (cy + Math.sin(agora / 1700) * (larg < 768 ? 0.03 : 0.1));
     }
     est.lx += (tx - est.lx) * 0.14; est.ly += (ty - est.ly) * 0.14;
-    const alvoR = Math.min(larg, alt) * (larg < 768 ? 0.17 : 0.155);
+    const alvoR = Math.min(larg, alt) * 0.155;
     est.r = alvoR + (1 - ab) * Math.hypot(larg, alt) * 1.1;
     const dpr = renderer.dpr;
     comum.uLente.value = [est.lx * dpr, (alt - est.ly) * dpr];

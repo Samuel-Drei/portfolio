@@ -83,10 +83,11 @@ const quadros = [...PROJETOS.map((p) => ({ slug: p.slug, name: p.name, dentro: p
 
   @media (max-width: 767px) {
     .topo { height: 220vh; }
-    .topo__sombra { background: linear-gradient(0deg, #111214 30%, rgba(17, 18, 20, .8) 46%, rgba(17, 18, 20, 0) 64%); }
+    .topo__sombra { background: linear-gradient(0deg, #111214 38%, rgba(17, 18, 20, .86) 54%, rgba(17, 18, 20, 0) 72%); }
     .topo__parada { height: 62%; object-position: 72% 50%; }
     .topo__texto { bottom: 1.6rem; gap: 1.1rem; }
-    h1 { font-size: clamp(2.35rem, 11.4vw, 3.4rem); }
+    h1 { font-size: clamp(2.2rem, 10.4vw, 3.4rem); }
+    .lente__txt { top: calc(var(--r, 100px) * .35); font-size: .82rem; padding: .4rem .7rem; }
     .topo__acoes .btn { flex: 1; padding-inline: 1rem; white-space: nowrap; }
     .topo__reta { bottom: 20vh; }
   }
