@@ -50,7 +50,14 @@ const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
   if (e.isIntersecting && !calmo) { if (!v.src) v.src = v.dataset.src ?? ''; v.play().catch(() => {}); } else v.pause();
 }), { threshold: 0.5 });
-$$<HTMLVideoElement>('video[data-src]').forEach((v) => vio.observe(v));
+// baixa uma tela antes de aparecer: assim o vídeo já começa cheio e não engasga
+const pre = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target as HTMLVideoElement;
+  if (!e.isIntersecting || calmo) return;
+  if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src ?? ''; }
+  pre.unobserve(v);
+}), { rootMargin: '80% 80%' });
+$$<HTMLVideoElement>('video[data-src]').forEach((v) => { vio.observe(v); pre.observe(v); });
 
 const cta = $<HTMLVideoElement>('[data-cta]');
 if (cta && !calmo) new IntersectionObserver(([e]) => { if (e.isIntersecting) cta.play().catch(() => {}); else cta.pause(); }, { threshold: 0.1 }).observe(cta);
