@@ -22,11 +22,12 @@ npm run preview
 | Os cinco projetos abertos: texto, número e planta | `src/data/cases.ts` |
 | Números do Google Meu Negócio (`/resultados-google`) | `src/data/gmn.ts` |
 | Seções da página inicial | `src/pages/index.astro` e `src/components/` |
+| Vídeos do topo e do contato final | `public/hero/` e `public/cta/` |
 | Fita 3D (WebGL, com `ogl`) | `src/scripts/fita.ts` |
 | Rolagem, lente, corrida, terminal e filtros | `src/scripts/main.ts` |
 | Título, descrição e dados para o Google | `src/pages/` e `src/layouts/Base.astro` |
 
-**Projeto novo:** acrescente em `src/data/projects.ts` e ponha `<slug>.mp4` e `<slug>.jpg` (960x456) em `public/videos/` e `<slug>.webp` (960x456) em `public/fita/`.
+**Projeto novo:** acrescente em `src/data/projects.ts` e ponha `<slug>.mp4` e `<slug>.jpg` (960x456) em `public/videos/` e `<slug>.webp` (960x456) em `public/fita/`. Projeto sem vídeo: marque `semVideo: true`; em `public/videos/` basta o `.jpg`.
 
 **Números:** só os reais, com fonte. Os do Google vêm do painel Desempenho de cada cliente, com o período e a autorização. Alguns se repetem no campo `result` de `src/data/projects.ts`: atualize juntos.
 
