@@ -5,12 +5,12 @@ import { PROJETOS } from '../data/projects';
   <div class="ind__in">
     <div class="ind__cab">
       <h2 id="ind-t" data-blur>Tudo que está aqui dentro.</h2>
-      <a class="ind__todos" href="/projetos">Ver com vídeo <span aria-hidden="true">→</span></a>
+      <a class="ind__todos" href="/projetos/">Ver com vídeo <span aria-hidden="true">→</span></a>
     </div>
     <ul class="ind__l">
       {PROJETOS.map((p) => (
         <li>
-          <a href={p.url ?? `/projetos#${p.slug}`} data-slug={p.slug} data-video={p.semVideo ? undefined : ''} {...(p.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          <a href={p.url ?? `/projetos/#${p.slug}`} data-slug={p.slug} data-video={p.semVideo ? undefined : ''} {...(p.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             <img src={`/fita/${p.slug}.webp`} alt="" width="960" height="456" loading="lazy" />
             <span class="ind__n">{p.name}</span>
             <span class="ind__s">{p.note}</span>
