@@ -21,8 +21,8 @@ export const CURRICULO = '/assets/curriculo-samuel-andrei.pdf';
 export const MENU = [
   { href: '/#por-dentro', label: 'Por dentro' },
   { href: '/#medicao', label: 'Como eu meço' },
-  { href: '/projetos', label: 'Todos os projetos' },
+  { href: '/projetos/', label: 'Todos os projetos' },
   { href: '/#percurso', label: 'Percurso' },
-  { href: '/resultados-google', label: 'Resultados no Google' },
+  { href: '/resultados-google/', label: 'Resultados no Google' },
   { href: '/#contato', label: 'Contato' },
 ];
