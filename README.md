@@ -23,6 +23,7 @@ npm run preview
 | Números do Google Meu Negócio (`/resultados-google`) | `src/data/gmn.ts` |
 | Seções da página inicial | `src/pages/index.astro` e `src/components/` |
 | Vídeos do topo e do contato final | `public/hero/` e `public/cta/` |
+| Currículo em PDF (botões de baixar) | `public/assets/` (caminho em `src/data/site.ts`) |
 | Fita 3D (WebGL, com `ogl`) | `src/scripts/fita.ts` |
 | Rolagem, lente, corrida, terminal e filtros | `src/scripts/main.ts` |
 | Título, descrição e dados para o Google | `src/pages/` e `src/layouts/Base.astro` |
